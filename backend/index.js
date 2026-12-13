@@ -7,7 +7,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 const usersFile = new URL("./users.json", import.meta.url);
 
 // create server
-const server = createServer((req, res) => {
+const server = createServer(async (req, res) => {
 
     // comunication with the frontend
   res.setHeader("Access-Control-Allow-Origin", "http://127.0.0.1:5500");
@@ -109,6 +109,21 @@ const server = createServer((req, res) => {
     })
     return
   }
+
+  if (req.method === "GET" && req.url === "/data") {
+    
+    const file = await readFile(usersFile, 'utf8')
+
+    const users = JSON.parse(file)
+
+    res.setHeader("Content-Type", "application/json")
+
+    res.end(JSON.stringify(users))
+
+    return
+
+  }
+
   res.writeHead(404, {
     "Content-Type": "text/plain"
   });

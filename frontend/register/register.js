@@ -34,7 +34,7 @@ registerForm.addEventListener("submit", async function(event) {
         
         // try post
         try{
-            //fetch "/users"
+            //fetch request "/users"
             const response = await fetch('http://localhost:3000/users', {
                 method: "POST",
 
